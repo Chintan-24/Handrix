@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.4.4'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group   = 'com.logmanager'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Core Spring Boot web (Tomcat + Jackson)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // HTTP Basic auth — protects all read endpoints
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // Spring Cache abstraction — @Cacheable on inventory
+    implementation 'org.springframework.boot:spring-boot-starter-cache'
+
+    // Caffeine — in-memory cache implementation (version managed by Spring Boot BOM)
+    implementation 'com.github.ben-manes.caffeine:caffeine'
+
+    // JSch (mwiede fork) — SSH exec + SFTP for read operations
+    implementation 'com.github.mwiede:jsch:0.2.21'
+
+    // SnakeYAML — parses inventory.yml
+    implementation 'org.yaml:snakeyaml'
+
+    // Actuator — /actuator/health, /actuator/caches
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // Test
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

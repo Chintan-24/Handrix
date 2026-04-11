@@ -13,6 +13,18 @@
 - **Audit logging** — File list, download, and tail actions are recorded with the authenticated user.
 - **Ops hooks** — Spring Actuator health (public) and cache introspection; admin endpoints for inventory reload and SSH pool stats.
 
+## Tech stack
+
+![Java](https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4.4-green?style=for-the-badge&logo=springboot)
+![Gradle](https://img.shields.io/badge/Gradle-Build_Tool-02303A?style=for-the-badge&logo=gradle)
+![Spring Security](https://img.shields.io/badge/Spring_Security-Auth-6DB33F?style=for-the-badge&logo=springsecurity)
+![Caffeine](https://img.shields.io/badge/Caffeine-Cache-8B5CF6?style=for-the-badge)
+![JSch](https://img.shields.io/badge/JSch-SSH-blue?style=for-the-badge)
+![SnakeYAML](https://img.shields.io/badge/SnakeYAML-YAML_Parser-yellow?style=for-the-badge&logo=yaml)
+![Linux](https://img.shields.io/badge/Linux-Servers-FCC624?style=for-the-badge&logo=linux)
+![SSE](https://img.shields.io/badge/SSE-Streaming-red?style=for-the-badge)
+
 ## Requirements
 
 - **JDK 25** (see `build.gradle` `java.toolchain`).
@@ -58,15 +70,3 @@ All routes below require **HTTP Basic** authentication except `/actuator/health`
 | DELETE | `/api/admin/pool/{key}` | Evict pool for `user@host:port` |
 | GET | `/actuator/health` | Health (no auth) |
 | GET | `/actuator/info`, `/actuator/caches` | Actuator (auth required with default security) |
-
-## Tech stack
-
-![Java](https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4.4-green?style=for-the-badge&logo=springboot)
-![Gradle](https://img.shields.io/badge/Gradle-Build_Tool-02303A?style=for-the-badge&logo=gradle)
-![Spring Security](https://img.shields.io/badge/Spring_Security-Auth-6DB33F?style=for-the-badge&logo=springsecurity)
-![Caffeine](https://img.shields.io/badge/Caffeine-Cache-8B5CF6?style=for-the-badge)
-![JSch](https://img.shields.io/badge/JSch-SSH-blue?style=for-the-badge)
-![SnakeYAML](https://img.shields.io/badge/SnakeYAML-YAML_Parser-yellow?style=for-the-badge&logo=yaml)
-![Linux](https://img.shields.io/badge/Linux-Servers-FCC624?style=for-the-badge&logo=linux)
-![SSE](https://img.shields.io/badge/SSE-Streaming-red?style=for-the-badge)

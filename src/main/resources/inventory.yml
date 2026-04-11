@@ -1,0 +1,53 @@
+# =============================================================================
+# Inventory — local test setup
+#
+# fileType controls what's visible in the browser:
+#   logs        → .log .out .err .txt .gz (and numbered rotations like .log.1)
+#   jar         → .jar files only
+#   properties  → .properties .yml .yaml .xml .conf .env files
+#   all         → no filter, show everything (default if omitted)
+# =============================================================================
+
+clients:
+
+  BNS:
+    Logs:
+      local: true
+      logsPath: D:/logs
+      fileType: logs
+
+    JARs:
+      local: true
+      logsPath: D:/MSBOutput
+      fileType: jar
+
+    Properties:
+      local: true
+      logsPath: D:/MSBOutput
+      fileType: properties
+
+  LBC:
+    Logs:
+      local: true
+      logsPath: D:/logs
+      fileType: logs
+
+    JARs:
+      local: true
+      logsPath: D:/logs
+      fileType: logs
+
+  STT:
+    ETL:
+      local: true
+      logsPath: D:/MSBOutput
+      fileType: jar
+
+  # ── REMOTE (SSH) — uncomment when testing against real servers ──────────────
+  # AcmeCorp:
+  #   OrderService:
+  #     host: 192.168.10.11
+  #     port: 22
+  #     user: deploy
+  #     logsPath: /opt/acme/order-service/logs
+  #     fileType: logs

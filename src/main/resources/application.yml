@@ -1,0 +1,71 @@
+# =============================================================================
+# Log & File Manager — Main Configuration
+# =============================================================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: log-file-manager
+
+  # ── Security ────────────────────────────────────────────────────────────────
+  # Simple HTTP Basic auth.  100 users means you'll manage them in a DB later,
+  # but for now a single admin account protects all endpoints.
+  # Change this password before going to production!
+  security:
+    user:
+      name: admin
+      password: changeme123
+      roles: ADMIN
+
+  # ── Jackson (JSON serialization) ─────────────────────────────────────────────
+  jackson:
+    default-property-inclusion: non_null       # don't send null fields in JSON
+    serialization:
+      write-dates-as-timestamps: false          # send dates as ISO-8601 strings
+
+# ── SSH Connection Pool ────────────────────────────────────────────────────────
+ssh:
+  # Path to the private key this app uses to connect to all remote servers.
+  # All remote servers must have the matching public key in authorized_keys.
+  private-key-path: ~/.ssh/id_rsa
+
+  # Leave blank if the key has no passphrase (most server-to-server keys don't)
+  private-key-passphrase:
+
+  # PRODUCTION TIP: point this at your real known_hosts file.
+  # Leaving it blank disables host verification (OK for dev, not for prod).
+  known-hosts-path:
+
+  # How many SSH sessions to keep open per server at the same time.
+  # With 100 clients, 2 per host = up to 200 sessions total — fine for one JVM.
+  max-connections-per-host: 2
+
+  # How long to wait when opening a new SSH connection (milliseconds)
+  connect-timeout-ms: 10000
+
+  # Ping the server every 30s so NAT/firewalls don't drop idle connections
+  keep-alive-interval-ms: 30000
+
+  # Close sessions that haven't been used for 5 minutes (saves resources)
+  session-idle-timeout-ms: 300000
+
+  # How often the eviction background task runs (every 60 seconds)
+  eviction-check-interval-ms: 60000
+
+# ── Spring Actuator ────────────────────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,caches
+  endpoint:
+    health:
+      show-details: always
+
+# ── Logging ────────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.logmanager: INFO       # change to DEBUG while troubleshooting
+    com.jcraft.jsch: WARN      # JSch is very verbose at DEBUG — keep it quiet
